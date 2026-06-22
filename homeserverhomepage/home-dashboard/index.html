@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Homelab dashboard — central hub for self-hosted services">
+  <title>Homelab Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <!-- Change logo emoji or replace with <img src="assets/logo.svg"> -->
+        <div class="brand-logo" id="brandLogo" aria-hidden="true">⬡</div>
+        <div class="brand-text">
+          <!-- CONFIG: Dashboard title and domain -->
+          <h1 class="brand-title" id="dashboardTitle">Homelab</h1>
+          <p class="brand-domain" id="dashboardDomain">home.mydomain.local</p>
+          <p class="brand-subtitle" id="dashboardSubtitle">Self-hosted services dashboard</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <span class="theme-icon theme-icon--dark" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-icon--light" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- System info widgets — replace mock values via API later -->
+    <section class="widgets-section" aria-labelledby="widgetsHeading">
+      <h2 id="widgetsHeading" class="visually-hidden">System information</h2>
+      <div class="widgets-grid" id="systemWidgets">
+        <!-- Populated by script.js -->
+      </div>
+    </section>
+
+    <!-- Controls: search, filters, sort -->
+    <section class="controls-section" aria-label="Service filters and search">
+      <div class="search-wrap">
+        <label for="serviceSearch" class="visually-hidden">Search services</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="serviceSearch"
+          class="search-input"
+          placeholder="Search services by name, description, or category…"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>×</button>
+      </div>
+
+      <div class="controls-row">
+        <div class="category-filters" id="categoryFilters" role="tablist" aria-label="Filter by category">
+          <!-- Populated by script.js -->
+        </div>
+
+        <div class="sort-wrap">
+          <label for="sortSelect" class="sort-label">Sort</label>
+          <select id="sortSelect" class="sort-select" aria-label="Sort services">
+            <option value="default">Default order</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="category">Category</option>
+            <option value="status">Status</option>
+            <option value="favorites">Favorites first</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service cards grid -->
+    <section class="services-section" aria-labelledby="servicesHeading">
+      <div class="section-header">
+        <h2 id="servicesHeading">Services</h2>
+        <p class="section-meta" id="servicesMeta">Loading…</p>
+      </div>
+      <div class="services-grid" id="servicesGrid" role="list">
+        <!-- Populated by script.js -->
+      </div>
+      <p class="empty-state" id="emptyState" hidden>No services match your search or filter.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <!-- CONFIG: Footer text -->
+      <p class="footer-host" id="footerHostname">Host: ubuntu-server</p>
+      <p class="footer-updated" id="footerUpdated">Last updated: —</p>
+      <p class="footer-custom" id="footerCustom">Built with ♥ on Ubuntu · LAN only</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
